@@ -1,150 +1,43 @@
 id,kind,result,detail
 OD-01,implementation,PASS,"repeated for D1, D2 and D3"
-OD-02,outcome check,PASS,C9 false
-OD-03,outcome check,PASS,C8 false
-OD-04,outcome check,PASS,"C8, C9 false"
-OD-05,outcome check,PASS,C7 false
-OD-06,outcome check,PASS,"C7, C9 false"
-OD-07,outcome check,PASS,"C7, C8 false"
-OD-08,outcome check,PASS,"C7, C8, C9 false"
-OD-09,outcome check,PASS,C6 false
-OD-10,outcome check,PASS,"C6, C9 false"
-OD-11,outcome check,PASS,"C6, C8 false"
-OD-12,outcome check,PASS,"C6, C8, C9 false"
-OD-13,outcome check,PASS,"C6, C7 false"
-OD-14,outcome check,PASS,"C6, C7, C9 false"
-OD-15,outcome check,PASS,"C6, C7, C8 false"
-OD-16,outcome check,PASS,"C6, C7, C8, C9 false"
-OD-17,outcome check,PASS,C5 false
-OD-18,outcome check,PASS,"C5, C9 false"
-OD-19,outcome check,PASS,"C5, C8 false"
-OD-20,outcome check,PASS,"C5, C8, C9 false"
-OD-21,outcome check,PASS,"C5, C7 false"
-OD-22,outcome check,PASS,"C5, C7, C9 false"
-OD-23,outcome check,PASS,"C5, C7, C8 false"
-OD-24,outcome check,PASS,"C5, C7, C8, C9 false"
-OD-25,outcome check,PASS,"C5, C6 false"
-OD-26,outcome check,PASS,"C5, C6, C9 false"
-OD-27,outcome check,PASS,"C5, C6, C8 false"
-OD-28,outcome check,PASS,"C5, C6, C8, C9 false"
-OD-29,outcome check,PASS,"C5, C6, C7 false"
-OD-30,outcome check,PASS,"C5, C6, C7, C9 false"
-OD-31,outcome check,PASS,"C5, C6, C7, C8 false"
-OD-32,outcome check,PASS,"C5, C6, C7, C8, C9 false"
-OD-33,infeasible,NOT RUN,combination cannot occur
-OD-34,implementation,PASS,"refused, reports C3"
-OD-35,implementation,PASS,"refused, reports C3 only (false: C3, C4)"
-OD-36,implementation,PASS,"refused, reports C2"
-OD-37,implementation,PASS,"refused, reports C2 only (false: C2, C4)"
-OD-38,implementation,PASS,"refused, reports C2 only (false: C2, C3)"
-OD-39,implementation,PASS,"refused, reports C2 only (false: C2, C3, C4)"
-OD-40,implementation,PASS,"refused, reports C1"
-OD-41,implementation,PASS,"refused, reports C1 only (false: C1, C4)"
-OD-42,implementation,PASS,"refused, reports C1 only (false: C1, C3)"
-OD-43,implementation,PASS,"refused, reports C1 only (false: C1, C3, C4)"
-OD-44,implementation,PASS,"refused, reports C1 only (false: C1, C2)"
-OD-45,implementation,PASS,"refused, reports C1 only (false: C1, C2, C4)"
-OD-46,implementation,PASS,"refused, reports C1 only (false: C1, C2, C3)"
-OD-47,implementation,PASS,"refused, reports C1 only (false: C1, C2, C3, C4)"
+OD-02,outcome check,PASS,C6 false
+OD-03,outcome check,PASS,C5 false
+OD-04,outcome check,PASS,"C5, C6 false"
+OD-05,infeasible,NOT RUN,combination cannot occur
+OD-06,implementation,PASS,"refused, reports C3"
+OD-07,implementation,PASS,"refused, reports C3 only (false: C3, C4)"
+OD-08,implementation,PASS,"refused, reports C2"
+OD-09,implementation,PASS,"refused, reports C2 only (false: C2, C4)"
+OD-10,implementation,PASS,"refused, reports C2 only (false: C2, C3)"
+OD-11,implementation,PASS,"refused, reports C2 only (false: C2, C3, C4)"
+OD-12,implementation,PASS,"refused, reports C1"
+OD-13,implementation,PASS,"refused, reports C1 only (false: C1, C4)"
+OD-14,implementation,PASS,"refused, reports C1 only (false: C1, C3)"
+OD-15,implementation,PASS,"refused, reports C1 only (false: C1, C3, C4)"
+OD-16,implementation,PASS,"refused, reports C1 only (false: C1, C2)"
+OD-17,implementation,PASS,"refused, reports C1 only (false: C1, C2, C4)"
+OD-18,implementation,PASS,"refused, reports C1 only (false: C1, C2, C3)"
+OD-19,implementation,PASS,"refused, reports C1 only (false: C1, C2, C3, C4)"
 PT-01,implementation,PASS,"repeated for D1, D2 and D3"
-PT-02,outcome check,PASS,C8 false
-PT-03,outcome check,PASS,C7 false
-PT-04,outcome check,PASS,"C7, C8 false"
-PT-05,outcome check,PASS,C6 false
-PT-06,outcome check,PASS,"C6, C8 false"
-PT-07,outcome check,PASS,"C6, C7 false"
-PT-08,outcome check,PASS,"C6, C7, C8 false"
-PT-09,outcome check,PASS,C5 false
-PT-10,outcome check,PASS,"C5, C8 false"
-PT-11,outcome check,PASS,"C5, C7 false"
-PT-12,outcome check,PASS,"C5, C7, C8 false"
-PT-13,outcome check,PASS,"C5, C6 false"
-PT-14,outcome check,PASS,"C5, C6, C8 false"
-PT-15,outcome check,PASS,"C5, C6, C7 false"
-PT-16,outcome check,PASS,"C5, C6, C7, C8 false"
-PT-17,outcome check,PASS,C4 false
-PT-18,outcome check,PASS,"C4, C8 false"
-PT-19,outcome check,PASS,"C4, C7 false"
-PT-20,outcome check,PASS,"C4, C7, C8 false"
-PT-21,outcome check,PASS,"C4, C6 false"
-PT-22,outcome check,PASS,"C4, C6, C8 false"
-PT-23,outcome check,PASS,"C4, C6, C7 false"
-PT-24,outcome check,PASS,"C4, C6, C7, C8 false"
-PT-25,outcome check,PASS,"C4, C5 false"
-PT-26,outcome check,PASS,"C4, C5, C8 false"
-PT-27,outcome check,PASS,"C4, C5, C7 false"
-PT-28,outcome check,PASS,"C4, C5, C7, C8 false"
-PT-29,outcome check,PASS,"C4, C5, C6 false"
-PT-30,outcome check,PASS,"C4, C5, C6, C8 false"
-PT-31,outcome check,PASS,"C4, C5, C6, C7 false"
-PT-32,outcome check,PASS,"C4, C5, C6, C7, C8 false"
-PT-33,outcome check,PASS,C3 false
-PT-34,outcome check,PASS,"C3, C8 false"
-PT-35,outcome check,PASS,"C3, C7 false"
-PT-36,outcome check,PASS,"C3, C7, C8 false"
-PT-37,outcome check,PASS,"C3, C6 false"
-PT-38,outcome check,PASS,"C3, C6, C8 false"
-PT-39,outcome check,PASS,"C3, C6, C7 false"
-PT-40,outcome check,PASS,"C3, C6, C7, C8 false"
-PT-41,outcome check,PASS,"C3, C5 false"
-PT-42,outcome check,PASS,"C3, C5, C8 false"
-PT-43,outcome check,PASS,"C3, C5, C7 false"
-PT-44,outcome check,PASS,"C3, C5, C7, C8 false"
-PT-45,outcome check,PASS,"C3, C5, C6 false"
-PT-46,outcome check,PASS,"C3, C5, C6, C8 false"
-PT-47,outcome check,PASS,"C3, C5, C6, C7 false"
-PT-48,outcome check,PASS,"C3, C5, C6, C7, C8 false"
-PT-49,outcome check,PASS,"C3, C4 false"
-PT-50,outcome check,PASS,"C3, C4, C8 false"
-PT-51,outcome check,PASS,"C3, C4, C7 false"
-PT-52,outcome check,PASS,"C3, C4, C7, C8 false"
-PT-53,outcome check,PASS,"C3, C4, C6 false"
-PT-54,outcome check,PASS,"C3, C4, C6, C8 false"
-PT-55,outcome check,PASS,"C3, C4, C6, C7 false"
-PT-56,outcome check,PASS,"C3, C4, C6, C7, C8 false"
-PT-57,outcome check,PASS,"C3, C4, C5 false"
-PT-58,outcome check,PASS,"C3, C4, C5, C8 false"
-PT-59,outcome check,PASS,"C3, C4, C5, C7 false"
-PT-60,outcome check,PASS,"C3, C4, C5, C7, C8 false"
-PT-61,outcome check,PASS,"C3, C4, C5, C6 false"
-PT-62,outcome check,PASS,"C3, C4, C5, C6, C8 false"
-PT-63,outcome check,PASS,"C3, C4, C5, C6, C7 false"
-PT-64,outcome check,PASS,"C3, C4, C5, C6, C7, C8 false"
-PT-65,implementation,PASS,"refused, reports C2"
-PT-66,infeasible,NOT RUN,combination cannot occur
-PT-67,implementation,PASS,"refused, reports C1 only (false: C1, C2)"
+PT-02,outcome check,PASS,C5 false
+PT-03,outcome check,PASS,C4 false
+PT-04,outcome check,PASS,"C4, C5 false"
+PT-05,outcome check,PASS,C3 false
+PT-06,outcome check,PASS,"C3, C5 false"
+PT-07,outcome check,PASS,"C3, C4 false"
+PT-08,outcome check,PASS,"C3, C4, C5 false"
+PT-09,implementation,PASS,"refused, reports C2"
+PT-10,infeasible,NOT RUN,combination cannot occur
+PT-11,implementation,PASS,"refused, reports C1 only (false: C1, C2)"
 LE-01,implementation,PASS,"repeated for D1, D2 and D3"
-LE-02,outcome check,PASS,C5 false
-LE-03,outcome check,PASS,C4 false
-LE-04,outcome check,PASS,"C4, C5 false"
-LE-05,outcome check,PASS,C3 false
-LE-06,outcome check,PASS,"C3, C5 false"
-LE-07,outcome check,PASS,"C3, C4 false"
-LE-08,outcome check,PASS,"C3, C4, C5 false"
-LE-09,outcome check,PASS,C2 false
-LE-10,outcome check,PASS,"C2, C5 false"
-LE-11,outcome check,PASS,"C2, C4 false"
-LE-12,outcome check,PASS,"C2, C4, C5 false"
-LE-13,outcome check,PASS,"C2, C3 false"
-LE-14,outcome check,PASS,"C2, C3, C5 false"
-LE-15,outcome check,PASS,"C2, C3, C4 false"
-LE-16,outcome check,PASS,"C2, C3, C4, C5 false"
-LE-17,implementation,PASS,"refused, reports C1"
+LE-02,outcome check,PASS,C2 false
+LE-03,implementation,PASS,"refused, reports C1"
 AS1-01,implementation,PASS,permits of the sample data
 AS1-02,outcome check,PASS,C3 false
-AS1-03,not evaluated,NOT EVALUATED,C2 false
-AS1-04,not evaluated,NOT EVALUATED,C1 false
-AS1-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 AS2-01,implementation,PASS,permits of the sample data
 AS2-02,outcome check,PASS,C3 false
-AS2-03,not evaluated,NOT EVALUATED,C2 false
-AS2-04,not evaluated,NOT EVALUATED,C1 false
-AS2-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 AS3-01,implementation,PASS,permits of the sample data
 AS3-02,outcome check,PASS,C3 false
-AS3-03,not evaluated,NOT EVALUATED,C2 false
-AS3-04,not evaluated,NOT EVALUATED,C1 false
-AS3-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 IV-01,implementation,PASS,OD-01 x INV-01
 IV-02,implementation,PASS,OD-01 x INV-02
 IV-03,implementation,PASS,OD-01 x INV-03
@@ -157,28 +50,16 @@ IV-09,implementation,PASS,LE-01 x INV-01
 IV-10,implementation,PASS,LE-01 x INV-02
 IV-11,implementation,PASS,LE-01 x INV-03
 IV-12,implementation,PASS,LE-01 x INV-04
-INV-05,not evaluated,NOT EVALUATED,C1 false
 S1-01,implementation,PASS,openDoor
 S1-02,implementation,PASS,openDoor
-S1-03,not evaluated,NOT EVALUATED,C2 false
-S1-04,not evaluated,NOT EVALUATED,C1 false
-S1-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 S2-01,implementation,PASS,passThrough
 S2-02,implementation,PASS,passThrough
-S2-03,not evaluated,NOT EVALUATED,C1 false
 S3-01,implementation,PASS,passThrough into a space
 S3-02,implementation,PASS,passThrough into a space
-S3-03,not evaluated,NOT EVALUATED,C1 false
 L1-01,implementation,PASS,D1 enters and parks
 L1-02,outcome check,PASS,C3 false
-L1-03,not evaluated,NOT EVALUATED,C2 false
-L1-04,not evaluated,NOT EVALUATED,C1 false
-L1-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 L2-01,implementation,PASS,E opens and closes
 L2-02,outcome check,PASS,C3 false
-L2-03,not evaluated,NOT EVALUATED,C2 false
-L2-04,not evaluated,NOT EVALUATED,C1 false
-L2-05,not evaluated,NOT EVALUATED,"C1, C2 false"
 FA-01,implementation,PASS,valid structure accepted
 FA-02,implementation,FAIL,not detected [A1.zone set to ZB directly (the API keeps spaces = ~zone itself)]
 FA-03,implementation,PASS,detected: Zone 'ZD' does not belong to this garage. [ZD made outside the garage; giving it a space via add_space]

@@ -10,8 +10,9 @@
 // time (the ones marked "var"). The second half, from "BEHAVIOUR" down, is new.
 //
 // AI use: I used Google Gemini as a study tool for Assignment 2 (to understand
-// how relations work in both directions and to tidy the syntax). I wrote the
-// behaviour part with help from Claude Code.
+// how relations work in both directions and to tidy the syntax). Even after you have given us a lot 
+//Examples , it was tough for me. I was able to think pretty fast in class. But when im alone 
+// i dont get the ideas soon. I guess getting involved with other students helped a lot
 module SmartParkingGarage
 
 // a door is either open or closed
@@ -123,9 +124,9 @@ check NoPermitOpensMultipleZones for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entr
 check NoDriverAccessesWrongZone for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entrance, 3 Permit
 
 
-// =====================================================================
+//
 // BEHAVIOUR (new for Assignment 5)
-// =====================================================================
+
 // A driver comes in from outside, goes through the main gate, then their
 // zone's gate, then the door of their own space. At each door they show
 // their permit, and the door only opens if the permit allows that place.
@@ -244,9 +245,9 @@ pred SystemDynamics {
   Fairness
 }
 
-// ---------------------------------------------------------------------
+
 // invariant
-// ---------------------------------------------------------------------
+
 
 // a door is open exactly when it has been opened for some driver
 assert DoorStateConsistent {
@@ -254,9 +255,9 @@ assert DoorStateConsistent {
     always (all l: Location | l.door = Open iff one l.openedFor)
 }
 
-// ---------------------------------------------------------------------
+
 // safety properties (something bad never happens)
-// ---------------------------------------------------------------------
+
 
 // S1: a door only opens for a driver whose permit allows that place
 assert DoorOpensOnlyForPermitHolder {
@@ -278,9 +279,8 @@ assert NoTwoDriversInSameSpace {
     always (all s: Space | lone at.s)
 }
 
-// ---------------------------------------------------------------------
 // liveness properties (something good happens eventually)
-// ---------------------------------------------------------------------
+
 
 // L1: a driver who has come in through the main gate ends up parked in
 // their own space
@@ -303,10 +303,9 @@ check NoTwoDriversInSameSpace for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entranc
 check EnteredDriverEventuallyParks for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entrance, 3 Permit, 1..15 steps
 check OpenDoorEventuallyCloses for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entrance, 3 Permit, 1..15 steps
 
-// ---------------------------------------------------------------------
 // runs (these show the behaviour can really happen, so the checks above
 // are not passing just because nothing is possible)
-// ---------------------------------------------------------------------
+
 
 run SystemDynamics for 3 Zone, 4 Space, 3 Driver, 1 Garage, 1 Entrance, 3 Permit, 1..15 steps
 

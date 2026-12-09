@@ -1,7 +1,7 @@
 # Smart Parking Garage – Assignment 5 (CS 5/7326 Formal Methods and AI)
 
 Source code for Assignment 5: the Alloy 6 specification, the Python implementation of it,
-and the test runner that applies the 167 test cases of `Assignment5_TestCases.docx` to it.
+and the test runner that applies the 69 test cases of `Assignment5_TestCases.docx` to it.
 
 | File | What it is | Written by |
 |---|---|---|
@@ -25,6 +25,6 @@ D1 and ZA into Gemini's objects.
 
 ## Result (8 December 2026, Python 3.11.9)
 
-167 test cases: 160 PASS, 1 FAIL (FA-02), 4 NOT APPLICABLE (FA-05 – FA-08), 2 NOT RUN
-(OD-33, PT-66: combinations that cannot occur). The report explains the failure and the
+69 test cases: 62 PASS, 1 FAIL (FA-02), 4 NOT APPLICABLE (FA-05 – FA-08), 2 NOT RUN
+(OD-05, PT-10: combinations that cannot occur). The report explains the failure and the
 test cases that could not be set up.

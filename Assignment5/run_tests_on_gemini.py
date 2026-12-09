@@ -1,4 +1,4 @@
-"""Runs the 167 test cases of Assignment5_TestCases.docx against gemini_garage.py.
+"""Runs the 69 test cases of Assignment5_TestCases.docx against gemini_garage.py.
 
 gemini_garage.py is used exactly as given. The Adapter below only builds the
 sample data of Section 6 of the document with Gemini's own API and translates
@@ -105,33 +105,27 @@ def reported_pre(op, message):
 # checks taken from the specification (independent of any implementation)
 # ---------------------------------------------------------------------------
 
+# Only the postconditions are checked: as the guidelines allow, frame conditions are
+# not tested (Section 5 of the test-case document).
+
 def check_open_door(b, a, d, l):
     bad = set()
-    if a.door[l] != OPEN: bad.add("C5")
-    if a.opened_for[l] != d: bad.add("C6")
-    if any(a.door[x] != b.door[x] for x in b.door if x != l): bad.add("C7")
-    if any(a.opened_for[x] != b.opened_for[x] for x in b.door if x != l): bad.add("C8")
-    if a.at != b.at: bad.add("C9")
+    if a.door[l] != OPEN: bad.add("C5")                 # l.door' = Open
+    if a.opened_for[l] != d: bad.add("C6")              # l.openedFor' = d
     return bad
 
 
 def check_pass_through(b, a, d, l):
     bad = set()
-    if a.at[d] != l: bad.add("C3")
-    if a.door[l] != CLOSED: bad.add("C4")
-    if a.opened_for[l] is not None: bad.add("C5")
-    if any(a.at[x] != b.at[x] for x in b.at if x != d): bad.add("C6")
-    if any(a.door[x] != b.door[x] for x in b.door if x != l): bad.add("C7")
-    if any(a.opened_for[x] != b.opened_for[x] for x in b.door if x != l): bad.add("C8")
+    if a.at[d] != l: bad.add("C3")                      # d.at' = l
+    if a.door[l] != CLOSED: bad.add("C4")               # l.door' = Closed
+    if a.opened_for[l] is not None: bad.add("C5")       # no l.openedFor'
     return bad
 
 
 def check_leave(b, a, d):
     bad = set()
-    if a.at[d] is not None: bad.add("C2")
-    if any(a.at[x] != b.at[x] for x in b.at if x != d): bad.add("C3")
-    if a.door != b.door: bad.add("C4")
-    if a.opened_for != b.opened_for: bad.add("C5")
+    if a.at[d] is not None: bad.add("C2")               # no d.at'
     return bad
 
 
@@ -262,9 +256,7 @@ def od_after():
     return b, ("D1", "E"), mutated(b, [lambda s: s.door.__setitem__("E", OPEN), lambda s: s.opened_for.__setitem__("E", "D1")])
 
 
-OD_WRONG = {"C5": lambda s: s.door.__setitem__("E", CLOSED), "C6": lambda s: s.opened_for.__setitem__("E", None),
-            "C7": lambda s: s.door.__setitem__("ZA", OPEN), "C8": lambda s: s.opened_for.__setitem__("ZB", "D3"),
-            "C9": lambda s: s.at.__setitem__("D2", "E")}
+OD_WRONG = {"C5": lambda s: s.door.__setitem__("E", CLOSED), "C6": lambda s: s.opened_for.__setitem__("E", None)}
 OD_PRE = {
     "FTTT": (lambda a: None, lambda a: a.open_door("D1", "ZA")),
     "TFTT": (lambda a: at_entrance(a, "D1"), lambda a: a.open_door("D1", "ZB")),
@@ -281,7 +273,7 @@ OD_PRE = {
     "TFFF": (lambda a: (at_entrance(a, "D1"), at_entrance(a, "D3"), a.open_door("D1", "ZA"), a.open_door("D3", "ZB")), lambda a: a.open_door("D1", "ZB")),
     "FFFF": (lambda a: (at_entrance(a, "D3"), a.open_door("D3", "ZB"), a.open_door("D1", "E")), lambda a: a.open_door("D1", "ZB")),
 }
-op_table("OD-", "openDoor", 9, 4, od_tc1, od_after, OD_WRONG, OD_PRE, {"TTTF"}, check_open_door)
+op_table("OD-", "openDoor", 6, 4, od_tc1, od_after, OD_WRONG, OD_PRE, {"TTTF"}, check_open_door)
 
 
 def pt_tc1():
@@ -297,11 +289,10 @@ def pt_after():
 
 
 PT_WRONG = {"C3": lambda s: s.at.__setitem__("D1", None), "C4": lambda s: s.door.__setitem__("E", OPEN),
-            "C5": lambda s: s.opened_for.__setitem__("E", "D1"), "C6": lambda s: s.at.__setitem__("D2", "E"),
-            "C7": lambda s: s.door.__setitem__("ZA", OPEN), "C8": lambda s: s.opened_for.__setitem__("ZB", "D3")}
+            "C5": lambda s: s.opened_for.__setitem__("E", "D1")}
 PT_PRE = {"TF": (lambda a: a.open_door("D2", "E"), lambda a: a.pass_through("D1", "E")),
           "FF": (lambda a: None, lambda a: a.pass_through("D1", "E"))}
-op_table("PT-", "passThrough", 8, 2, pt_tc1, pt_after, PT_WRONG, PT_PRE, {"FT"}, check_pass_through)
+op_table("PT-", "passThrough", 5, 2, pt_tc1, pt_after, PT_WRONG, PT_PRE, {"FT"}, check_pass_through)
 
 
 def le_tc1():
@@ -315,21 +306,14 @@ def le_after():
     return b, ("D1",), mutated(b, [lambda s: s.at.__setitem__("D1", None)])
 
 
-LE_WRONG = {"C2": lambda s: s.at.__setitem__("D1", "A1"), "C3": lambda s: s.at.__setitem__("D2", "E"),
-            "C4": lambda s: s.door.__setitem__("A1", OPEN), "C5": lambda s: s.opened_for.__setitem__("A2", "D2")}
+LE_WRONG = {"C2": lambda s: s.at.__setitem__("D1", "A1")}
 LE_PRE = {"F": (lambda a: in_zone(a, "D1"), lambda a: a.leave("D1"))}
-op_table("LE-", "leave", 5, 1, le_tc1, le_after, LE_WRONG, LE_PRE, set(), check_leave)
+op_table("LE-", "leave", 2, 1, le_tc1, le_after, LE_WRONG, LE_PRE, set(), check_leave)
 
 
 # ---------------------------------------------------------------------------
 # 3. assertions
 # ---------------------------------------------------------------------------
-
-def add_not_evaluated(prefix, n, n_ante):
-    for i, r in enumerate(reduced(n, n_ante), start=1):
-        if not all(r[:n_ante]):
-            TESTS.append(("%s%02d" % (prefix, i), "not evaluated", None, ", ".join(sorted(false_ids(r[:n_ante]))) + " false"))
-
 
 def opens_two(opens, kind):
     return any(len(o & kind) > 1 for o in opens.values())
@@ -362,7 +346,6 @@ for prefix, chk, change in [("AS1-", lambda o: opens_two(o, SPACES), lambda o: o
                             ("AS3-", wrong_zone, lambda o: (o["P3"].discard("ZB"), o["P3"].add("ZA")))]:
     TESTS.append((prefix + "01", "implementation", as_ok(chk), "permits of the sample data"))
     TESTS.append((prefix + "02", "outcome check", as_detect(chk, change), "C3 false"))
-    add_not_evaluated(prefix, 3, 2)
 
 
 def iv_ops():
@@ -396,7 +379,6 @@ for op_id in ["OD-01", "PT-01", "LE-01"]:
     for row in ["INV-01", "INV-02", "INV-03", "INV-04"]:
         TESTS.append(("IV-%02d" % n, "implementation", iv_test(op_id, row), "%s x %s" % (op_id, row)))
         n += 1
-TESTS.append(("INV-05", "not evaluated", None, "C1 false"))
 
 
 def attempt(ad, request):
@@ -441,11 +423,8 @@ def s3_02():
 
 
 TESTS += [("S1-01", "implementation", s1_01, "openDoor"), ("S1-02", "implementation", s1_02, "openDoor")]
-add_not_evaluated("S1-", 3, 2)
 TESTS += [("S2-01", "implementation", s2_01, "passThrough"), ("S2-02", "implementation", s2_02, "passThrough")]
-add_not_evaluated("S2-", 2, 1)
 TESTS += [("S3-01", "implementation", s3_01, "passThrough into a space"), ("S3-02", "implementation", s3_02, "passThrough into a space")]
-add_not_evaluated("S3-", 2, 1)
 
 
 def l1_trace():
@@ -473,9 +452,7 @@ def l2_02(): assert not eventually_after(l2_trace()[:2], e_open, e_closed), "the
 
 
 TESTS += [("L1-01", "implementation", l1_01, "D1 enters and parks"), ("L1-02", "outcome check", l1_02, "C3 false")]
-add_not_evaluated("L1-", 3, 2)
 TESTS += [("L2-01", "implementation", l2_01, "E opens and closes"), ("L2-02", "outcome check", l2_02, "C3 false")]
-add_not_evaluated("L2-", 3, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -546,7 +523,7 @@ def main():
     for r in rows:
         print("%-8s %-15s %-15s %s" % r)
     print()
-    for kind in ["implementation", "outcome check", "infeasible", "not evaluated"]:
+    for kind in ["implementation", "outcome check", "infeasible"]:
         c = {}
         for r in rows:
             if r[1] == kind:
